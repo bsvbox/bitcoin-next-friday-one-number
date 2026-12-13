@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write one exact Bitcoin price call for Friday, December 18, 2026."""
 
+import os
 from pathlib import Path
 
 
@@ -21,7 +22,7 @@ def main() -> None:
     if not ENTRY.strip():
         raise ValueError("entry must not be only whitespace")
 
-    output = Path("/output/entry.txt")
+    output = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(ENTRY, encoding="utf-8")
 
